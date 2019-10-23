@@ -13,7 +13,7 @@ Mesmo com a evolução da familia Intel os processadores se comportam como o Int
 A maioria dos registros na CPU possui valores bem definidos após a inicialização<br> incluindo o ponteiro de instruções (EIP), que contém o endereço de memória da instrução que está sendo executada pela CPU.<br>
 
 
-Embora apenas 1MB pode ser endereçado na inicialização é definido um endereço base oculto é aplicado ao EIP<br>
+Embora apenas 1MB pode ser endereçado na inicialização é definido um endereço base oculto e aplicado ao EIP<br>
 para que a primeira instrução a ser executada seja o endereço 0xFFFFFFF0(16 bytes antes do final do 4GB e acima do MB) é chamado de Magic Address.
 
 
