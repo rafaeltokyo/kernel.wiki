@@ -1,6 +1,5 @@
 # BIOS e Boot <br>
-Após inicialização do chipset o processador começa a executar as instruções da BIOS.<br>
-É inicializa o POST( Power-on Self Test ) executando os teste:
+Após inicialização do chipset o processador começa a executar as instruções da BIOS.E inicializa o POST( Power-on Self Test ) executando os teste:
 1. Inicia o teste da placa de vídeo, caso haja falha sinaliza com um bip caso contrário renderiza a Logo do fabricante.
 2. Inicia a verificação de memória caso haja falha novamente é sinalizado com um bip<br><br>
 <p>O POST é um tipo de checklist de verificação do computador se todos os componentes estão ok.</p>
@@ -12,3 +11,5 @@ existem 2 componentes no MBR:
 2. Tabela de partição.
 
 O BIOS não se preocupa com nenhum desses itens acima, simplesmente o BIOS carrega o MBR no local de memória 0x7c00
+
+![](https://manybutfinite.com/img/boot/masterBootRecord.png)
