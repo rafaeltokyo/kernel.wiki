@@ -1,0 +1,9 @@
+# BIOS e Boot <br>
+Após inicialização do chipset o processador começa a executar as instruções da BIOS.<br>
+É inicializa o POST( Power-on Self Test ) executando os teste:
+1. Inicia o teste da placa de vídeo, caso haja falha sinaliza com um bip caso contrário renderiza a Logo do fabricante.
+2. Inicia a verificação de memória caso haja falha novamente é sinalizado com um bip<br><br>
+<p>O POST é um tipo de checklist de verificação do computador se todos os componentes estão ok.</p>
+
+Após finalizar o POST a BIOS começa a corrida para iniciar o Sistema Operacional, procurando a instrução de inicialização do boot, se não houver um boot de inicialização a BIOS irá disparar uma reclamação de "**Non-System Disk or Disk Error.**"
+o BIOS agora lê o primeiro setor de 512 bytes (setor zero) do disco rígido.
