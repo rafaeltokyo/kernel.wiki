@@ -1,18 +1,4 @@
-Primeiro vamos analisar o fluxo de trabalho da inicialização da motherboards<br><br>
-![](https://manybutfinite.com/img/boot/bootProcess.png)
+Essa primeira parte do tutorial vamos falar sobre chipset e mapeamento de memória em sistemas modernos de kernel.
+<br>Desenhei um diagrama explicando como a arquitetura Intel trabalha:
 
-Após ligar o computador a Motherboards é inicializado o firmware(chipset)
-
-
-
-Em um sistema Multi-core, uma CPU é escolhida para ser a BSP (Bootstrap Processor)<br> que vai executar 
-todo código de inicialização da BIOS e Kernel, os outros CPU's restantes é chamado de AP(Application Processors)
-
-Mesmo com a evolução da familia Intel os processadores se comportam como o Intel 8086.
-
-A maioria dos registros na CPU possui valores bem definidos após a inicialização<br> incluindo o ponteiro de instruções (EIP), que contém o endereço de memória da instrução que está sendo executada pela CPU.<br>
-
-
-Embora apenas 1MB pode ser endereçado na inicialização é definido um endereço base oculto e aplicado ao EIP para que a primeira instrução a ser executada seja o endereço 0xFFFFFFF0(16 bytes antes do final do 4GB e acima do MB, Magic Address)
-
-
+![](https://lh3.googleusercontent.com/xAVcrkNnzxmuCZbTNzkEUPsPHrx_REASQ8_OLBm6X-VE7M9U1J94OnQorCDBsUXNmFcKT6ASjaKNVU8MJFDk=w3360-h1728-rw)
