@@ -16,4 +16,4 @@ Isso permite que a CPU endereça fisicamente 64 gigabytes de memória(2ˆ33 loca
 De fato que a maioria de solicitação de memória é roteada para a RAM pela ponte norte, mas existem outros endereços físicos que são usados para IO(placa de vídeo/Flash BIOS/etc..)<br>
 Quando é solicitado memória física como é decidido para onde enviar ?<br>
 Existe um mapa de memória que define o roteiro da solicitação.<br>
-O mapeamento longe dos módulos RAM causa um furo clásico.<br>
+O mapeamento longe dos módulos RAM causa um furo clássico entre 640KB e 1MB.<br>
