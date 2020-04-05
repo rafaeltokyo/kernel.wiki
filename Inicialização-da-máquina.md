@@ -37,3 +37,14 @@ O MBR pode ser um carregador MBR windows, carregadores Linux(LILO/GRUB) ou até 
 A tabela de partição é muito bem definida em uma aréa de 64 bytes com 4 entrada de 16 bytes como é dividido o HD(para que você possa ter vários sistemas operacionais e volumes separados).
 Tradicionalmente o MBR da Microsoft examina a tabela de partição, encontra a única partição marcada como ativa, carrega o setor de inicialização para essa partição e executa o código, o setor de inicialização é o primeiro setor da partição, em opocisão ao primeiro setor de todo o disco, caso algo de errado você receberá uma mensagem de "Sistema Operacional ausente" so para deixar claro essa mensagem não vem da BIO e sim do MBR, então cada carregador MBR tem sua tipo de mensagem.
 
+O carregamento de inicicialização ficou mais sofesticado e mais flexível.
+
+Carregadores de inicialização do Linux LILO e GRUBP podem lidar com grandes variedades de sistema operacionais e configurações de inicialização. Código de inicialização deles não seguem o padrão de partição ativa, O processo funciona sim: 
+
+O próprio MBR contém o primeiro estágio do carregador de inicialização. O GRUB chama esse estágio 1.
+Devido ao seu tamanho reduzido o código no MBR faz o suficiente para carregar outro setor do disco que contém código boostrap adicional. Esse setor pode ser o setor de inicialização de uma partição, mas também pode ser um setor codificado no código MBR quando o MBR foi instalado.
+O código MBR mais o código carregado na etapa 2 lê um arquivo que contém o segundo estágio do carregador de inicialização. No GRUB, esse é o GRUB Stage 2.O código do estágio 2 lê um arquivo de configuração de inicialização grub.conf. Em seguida, apresenta as opções de inicialização para o usuário ou simplesmente segue em frente em um sistema de inicialização única.
+Nesse ponto, o código do carregador de inicialização precisa iniciar um kernel. Ele deve conhecer o suficiente sobre sistemas de arquivos para ler o kernel da partição de inicialização. isso significa ler um arquivo como "vmlinuz-xxxxxxx" contendo o kernel, carregando o arquivo na memória e pulando para o código de inicialização do kernel. 
+<br><br>
+A uma complicação que precisa ser relatada a imagem do kernel do linux mesmo compactado não se encaixa nos 640K de memoria RAM, só para ter noção o ubuntu tem mínimo de 1.7MB mas o carregador de inicialização deve chamar deve chamar no modo real para executar as rotinas da BIOS para leitura no disco.
+Para isso existe uma técnica para que o boot alterne entre o modo real e o protegido para acessar a memória acima de 1MB, você pode conferir isso no código fonte do GRUB (procure no stage2/  as chamadas para real_to_prot e prot_to_real). Final o carregador consegue colocar o Kernal ma memória Mas deixa o processador em modo real no final. 
