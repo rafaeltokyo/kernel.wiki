@@ -1,7 +1,7 @@
 Nesse tópico vamos falar sobre Inicialização da maquina
 
 
-![](https://firebasestorage.googleapis.com/v0/b/mocalabs-d71d5.appspot.com/o/bootProcess.png?alt=media&token=a2f80316-5785-41ea-9aac-8d2192ba9ffb)
+![](https://firebasestorage.googleapis.com/v0/b/mocalabs-d71d5.appspot.com/o/bootProcess.png?alt=media&token=cdf67b30-4252-40e5-b3d9-6a6dd64b460f)
 
 Na imagem a cima você tem um gráfico explicando.
 
